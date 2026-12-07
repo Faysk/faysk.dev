@@ -1,31 +1,386 @@
 ---
+import DeadArt from '../components/DeadArt.astro';
 const groups = [
-  { title:"Explorar o mundo", kicker:"01 / EXPERIÊNCIAS", icon:"✈", items:[
-    {id:"trips",label:"Viagens internacionais",rate:2,unit:"por ano",period:365.2425,icon:"✈"},
-    {id:"weekends",label:"Fins de semana de aventura",rate:1,unit:"por mês",period:30.436875,icon:"⛰"},
-    {id:"places",label:"Novos destinos",rate:4,unit:"por ano",period:365.2425,icon:"◎"},
-    {id:"photos",label:"Fotos para guardar",rate:10,unit:"por semana",period:7,icon:"◉"}
-  ]},
-  { title:"Sabores & pequenos prazeres", kicker:"02 / COTIDIANO", icon:"☕", items:[
-    {id:"burgers",label:"Hambúrgueres",rate:2,unit:"por mês",period:30.436875,icon:"🍔"},
-    {id:"pizza",label:"Pizzas",rate:2,unit:"por mês",period:30.436875,icon:"🍕"},
-    {id:"coffee",label:"Cafés",rate:1,unit:"por dia",period:1,icon:"☕"},
-    {id:"meals",label:"Refeições com pessoas queridas",rate:1,unit:"por semana",period:7,icon:"♡"}
-  ]},
-  { title:"Aprender, criar, descobrir", kicker:"03 / CRESCIMENTO", icon:"✦", items:[
-    {id:"books",label:"Livros",rate:12,unit:"por ano",period:365.2425,icon:"▤"},
-    {id:"study",label:"Horas de aprendizado",rate:3,unit:"por semana",period:7,icon:"⌘"},
-    {id:"skills",label:"Novas habilidades ou cursos",rate:2,unit:"por ano",period:365.2425,icon:"✦"},
-    {id:"projects",label:"Projetos pessoais",rate:2,unit:"por ano",period:365.2425,icon:"◇"},
-    {id:"training",label:"Treinos ou sessões de capoeira",rate:3,unit:"por semana",period:7,icon:"↗"},
-    {id:"languages",label:"Horas praticando idiomas",rate:2,unit:"por semana",period:7,icon:"Aa"}
-  ]},
-  { title:"Histórias que ainda não existem", kicker:"04 / ENTRETENIMENTO", icon:"▶", items:[
-    {id:"films",label:"Filmes",rate:1,unit:"por semana",period:7,icon:"▶"},
-    {id:"games",label:"Jogos concluídos",rate:6,unit:"por ano",period:365.2425,icon:"✚"},
-    {id:"series",label:"Temporadas de séries",rate:6,unit:"por ano",period:365.2425,icon:"▣"},
-    {id:"concerts",label:"Shows ou eventos culturais",rate:3,unit:"por ano",period:365.2425,icon:"♫"}
-  ]}
+  {
+    "theme": "travel",
+    "title": "O mundo é muito maior que a rotina.",
+    "kicker": "01 / VIAJAR",
+    "icon": "✈",
+    "description": "Uma mochila, uma estrada e histórias que ainda não aconteceram.",
+    "items": [
+      {
+        "id": "trips",
+        "label": "Viagens internacionais",
+        "rate": 2,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "✈"
+      },
+      {
+        "id": "places",
+        "label": "Novos destinos",
+        "rate": 4,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "◎"
+      },
+      {
+        "id": "weekends",
+        "label": "Fins de semana de aventura",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "⛰"
+      },
+      {
+        "id": "roadtrips",
+        "label": "Road trips",
+        "rate": 2,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "↗"
+      },
+      {
+        "id": "countries",
+        "label": "Países novos (sem repetir)",
+        "rate": 1,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "🌍"
+      }
+    ]
+  },
+  {
+    "theme": "camera",
+    "title": "Capture o que o tempo não leva.",
+    "kicker": "02 / FOTOGRAFIA",
+    "icon": "◉",
+    "description": "Paisagens, pôr do sol, drone, timelapses e aquele clique que merece virar quadro.",
+    "items": [
+      {
+        "id": "photos",
+        "label": "Fotografias para guardar",
+        "rate": 10,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "◉"
+      },
+      {
+        "id": "drone",
+        "label": "Voos fotográficos de drone",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "✦"
+      },
+      {
+        "id": "timelapse",
+        "label": "Timelapses produzidos",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "◷"
+      },
+      {
+        "id": "photowalk",
+        "label": "Saídas fotográficas",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "⛰"
+      },
+      {
+        "id": "prints",
+        "label": "Fotos favoritas impressas",
+        "rate": 12,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "▣"
+      }
+    ]
+  },
+  {
+    "theme": "games",
+    "title": "A próxima fase ainda está por vir.",
+    "kicker": "03 / GAMING",
+    "icon": "✚",
+    "description": "De GTA e Red Dead a The Witcher e Detroit: mundos para explorar, histórias para sentir.",
+    "items": [
+      {
+        "id": "games",
+        "label": "Jogos concluídos",
+        "rate": 6,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "✚"
+      },
+      {
+        "id": "gaminghours",
+        "label": "Horas jogando",
+        "rate": 5,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "◷"
+      },
+      {
+        "id": "openworld",
+        "label": "Aventuras de mundo aberto",
+        "rate": 2,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "◎"
+      },
+      {
+        "id": "replays",
+        "label": "Revisitas a jogos clássicos",
+        "rate": 1,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "↻"
+      },
+      {
+        "id": "lives",
+        "label": "Lives e sessões com amigos",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "▶"
+      }
+    ]
+  },
+  {
+    "theme": "anime",
+    "title": "Mais histórias. Mais universos.",
+    "kicker": "04 / ANIME, CINEMA & SÉRIES",
+    "icon": "✦",
+    "description": "Dragon Ball, Naruto, Severance, Ted Lasso, The Office — e os próximos favoritos que você nem conhece.",
+    "items": [
+      {
+        "id": "animeepisodes",
+        "label": "Episódios de anime",
+        "rate": 5,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "✦"
+      },
+      {
+        "id": "films",
+        "label": "Filmes",
+        "rate": 1,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "▶"
+      },
+      {
+        "id": "series",
+        "label": "Temporadas de séries",
+        "rate": 6,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "▣"
+      },
+      {
+        "id": "concerts",
+        "label": "Shows e eventos culturais",
+        "rate": 3,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "♫"
+      },
+      {
+        "id": "cinema",
+        "label": "Idas ao cinema",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "▤"
+      }
+    ]
+  },
+  {
+    "theme": "tech",
+    "title": "O futuro ainda não foi compilado.",
+    "kicker": "05 / APRENDER & CRIAR",
+    "icon": "⌘",
+    "description": "DevOps, IA, cloud, código, robótica e a curiosidade de entender como as coisas funcionam.",
+    "items": [
+      {
+        "id": "books",
+        "label": "Livros",
+        "rate": 12,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "▤"
+      },
+      {
+        "id": "study",
+        "label": "Horas de aprendizado",
+        "rate": 3,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "⌘"
+      },
+      {
+        "id": "skills",
+        "label": "Cursos ou novas habilidades",
+        "rate": 2,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "✦"
+      },
+      {
+        "id": "projects",
+        "label": "Projetos pessoais",
+        "rate": 2,
+        "unit": "por ano",
+        "period": 365.2425,
+        "icon": "◇"
+      },
+      {
+        "id": "ai",
+        "label": "Experimentos com IA",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "✦"
+      },
+      {
+        "id": "languages",
+        "label": "Horas praticando idiomas",
+        "rate": 2,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "Aa"
+      },
+      {
+        "id": "science",
+        "label": "Documentários e temas científicos",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "◎"
+      },
+      {
+        "id": "maker",
+        "label": "Criações maker e impressões 3D",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "⬡"
+      }
+    ]
+  },
+  {
+    "theme": "capoeira",
+    "title": "Ginga, movimento e encontros.",
+    "kicker": "06 / VIVER EM MOVIMENTO",
+    "icon": "↗",
+    "description": "Capoeira, música, amizade e descobrir novos lugares sem esquecer o próprio corpo.",
+    "items": [
+      {
+        "id": "training",
+        "label": "Sessões de capoeira e treino",
+        "rate": 3,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "↗"
+      },
+      {
+        "id": "rodas",
+        "label": "Rodas de capoeira",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "◎"
+      },
+      {
+        "id": "music",
+        "label": "Horas de música e instrumentos",
+        "rate": 1,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "♫"
+      },
+      {
+        "id": "walks",
+        "label": "Caminhadas e trilhas",
+        "rate": 2,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "⛰"
+      },
+      {
+        "id": "friends",
+        "label": "Encontros com amigos",
+        "rate": 1,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "♡"
+      }
+    ]
+  },
+  {
+    "theme": "food",
+    "title": "Os pequenos prazeres também contam.",
+    "kicker": "07 / SABORES & MOMENTOS",
+    "icon": "☕",
+    "description": "Um bom café, uma pizza, um pudim e as conversas que fazem o dia valer.",
+    "items": [
+      {
+        "id": "burgers",
+        "label": "Hambúrgueres",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "🍔"
+      },
+      {
+        "id": "pizza",
+        "label": "Pizzas",
+        "rate": 2,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "🍕"
+      },
+      {
+        "id": "coffee",
+        "label": "Cafés",
+        "rate": 1,
+        "unit": "por dia",
+        "period": 1,
+        "icon": "☕"
+      },
+      {
+        "id": "meals",
+        "label": "Refeições com pessoas queridas",
+        "rate": 1,
+        "unit": "por semana",
+        "period": 7,
+        "icon": "♡"
+      },
+      {
+        "id": "recipes",
+        "label": "Receitas novas testadas",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "◇"
+      },
+      {
+        "id": "dessert",
+        "label": "Sobremesas especiais",
+        "rate": 1,
+        "unit": "por mês",
+        "period": 30.436875,
+        "icon": "✦"
+      }
+    ]
+  }
+];
+const events = [
+ {date:"2027-08-02",label:"Eclipse solar total",desc:"Sul da Espanha · planeje uma viagem para a faixa de totalidade.",source:"https://www.esa.int/media/total-solar-eclipse-2-august-2027-map-of-totality-in-spain",kind:"Astronomia"},
+ {date:"2028-01-26",label:"Anel de fogo",desc:"Eclipse anular que cruza o sul de Portugal e a Espanha.",source:"https://www.esa.int/ESA_Multimedia/Images/2026/05/Annular_solar_eclipse_26_January_2028_Global_map",kind:"Astronomia"},
+ {date:"2061-07-28",label:"O retorno do Halley",desc:"Próximo periélio previsto do cometa Halley, no ano dos 70.",source:"https://www.nasa.gov/history/955-years-ago-halleys-comet-and-the-battle-of-hastings/",kind:"Astronomia"}
 ];
 const milestones = [
   {year:2072, age:"80–81", label:"Referência média"},
@@ -49,18 +404,18 @@ const milestones = [
   <div class="shell">
     <header class="top">
       <a class="brand" href="/">faysk.dev / dead</a>
-      <span class="tag">Experimento de longevidade</span>
+      <nav class="top-nav" aria-label="Navegação"><a href="#poss-title">Possibilidades</a><a href="#future">Futuro</a><a href="#stats-title">Sobre</a></nav><span class="tag">Memento vivere</span>
     </header>
     <main>
-      <div class="intro">
+      <div class="intro"><div class="orbit-art" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
         <div class="eyebrow">Memento vivere</div>
-        <h1>Quanto cabe<br/>em <em>uma vida?</em></h1>
-        <p class="lead">Um contador para um marco estatístico de longevidade. O tempo não tem uma data de validade pessoal; cada dia é uma oportunidade de viver.</p>
+        <h1>O tempo é finito.<br/><em>As possibilidades, não.</em></h1>
+        <p class="lead">Uma jornada pelas coisas que ainda podemos viver, criar e descobrir. Explore um horizonte de tempo — não uma data de validade pessoal.</p>
       </div>
-      <section class="clock" aria-labelledby="clock-title">
+      <section class="clock" aria-labelledby="clock-title"><div class="clock-glow" aria-hidden="true"></div>
         <div class="clock-head">
           <div>
-            <div class="micro" id="clock-title">Tempo até o início de um ano de referência</div>
+            <div class="micro" id="clock-title"><span class="live-dot" aria-hidden="true"></span> HORIZONTE DE TEMPO · EM TEMPO REAL</div>
             <div class="target" id="target-year">2078 · ano dos 87 anos</div>
           </div>
           <button type="button" class="pause" id="pause" aria-pressed="false">Pausar contador</button>
@@ -80,9 +435,9 @@ const milestones = [
       </section>
       <section class="section possibilities" aria-labelledby="poss-title">
         <div class="section-heading"><div><div class="eyebrow">O que ainda pode acontecer</div><h2 id="poss-title">Um horizonte de possibilidades.</h2><p>Se o tempo até o marco escolhido fosse convertido em experiências, o que caberia nele?</p></div><button class="pause" id="reset-rates" type="button">Restaurar ritmos</button></div>
-        <p class="assumption">Simulações independentes e ajustáveis, não promessas nem metas de consumo. Cada ritmo pode ser alterado; as atividades não representam uma agenda cumulativa.</p>
-        {groups.map(group=><section class="experience-group"><div class="group-title"><div><div class="micro">{group.kicker}</div><h3>{group.title}</h3></div><span aria-hidden="true" class="group-icon">{group.icon}</span></div><div class="experience-grid">{group.items.map(item=><article class="experience"><span class="symbol" aria-hidden="true">{item.icon}</span><b class="experience-number" id={item.id}>—</b><h4>{item.label}</h4><label class="rate-label"><span class="sr-only">Ritmo: {item.label}</span><input type="number" min="0" max="1000" step="1" value={item.rate} data-default={item.rate} data-result={item.id} data-period={item.period} inputmode="numeric"/><span>{item.unit}</span></label></article>)}</div></section>)}
-        <section class="experience-group"><div class="group-title"><div><div class="micro">05 / O MUNDO EM MOVIMENTO</div><h3>O universo não vai parar.</h3></div><span class="group-icon" aria-hidden="true">☾</span></div><div class="experience-grid">
+        <nav class="chapter-nav" aria-label="Capítulos">{groups.map(g=><a href={"#"+g.theme}><span aria-hidden="true">{g.icon}</span>{g.kicker.split(" / ")[1]}</a>)}<a href="#future">☾ FUTURO</a></nav><p class="assumption">Simulações independentes e ajustáveis, não promessas nem metas de consumo. Cada ritmo pode ser alterado; as atividades não representam uma agenda cumulativa.</p>
+        {groups.map(group=><section class={"experience-group chapter theme-"+group.theme} id={group.theme}><div class="chapter-banner"><div class="chapter-copy"><div class="micro">{group.kicker}</div><h3>{group.title}</h3><p>{group.description}</p></div><div class="art-wrap"><DeadArt theme={group.theme}/></div></div><div class="experience-grid">{group.items.map(item=><article class="experience"><span class="symbol" aria-hidden="true">{item.icon}</span><b class="experience-number" id={item.id}>—</b><h4>{item.label}</h4><label class="rate-label"><span class="sr-only">Ritmo: {item.label}</span><input type="number" min="0" max="1000" step="1" value={item.rate} data-default={item.rate} data-result={item.id} data-period={item.period} inputmode="numeric"/><span>{item.unit}</span></label></article>)}</div>{group.theme==="anime"&&<div class="bonus"><div><b id="db-marathons">—</b><span>Maratonas equivalentes de Dragon Ball Z (291 episódios)</span></div><div><b id="naruto-marathons">—</b><span>Maratonas equivalentes de Naruto Shippuden (500 episódios)</span></div><p>Equivalências do mesmo orçamento de episódios, não maratonas adicionais.</p></div>}</section>)}
+        <section class="experience-group chapter theme-space" id="future"><div class="chapter-banner"><div class="chapter-copy"><div class="micro">08 / O MUNDO EM MOVIMENTO</div><h3>O universo não vai parar.</h3><p>Eventos reais, ciclos de calendário e futuros imaginados. O que você gostaria de testemunhar?</p></div><div class="art-wrap"><DeadArt theme="space"/></div></div><div class="event-timeline">{events.map(event=><article class="event"><span class="micro">{event.kind} · {event.date.split("-").reverse().join("/")}</span><h4>{event.label}</h4><p>{event.desc}</p><div class="event-bottom"><span data-event-date={event.date}>—</span><a href={event.source} rel="noopener">Fonte ↗</a></div></article>)}</div><div class="experience-grid">
           <article class="experience"><span class="symbol" aria-hidden="true">◉</span><b class="experience-number" id="solar">—</b><h4>Eclipses solares no mundo</h4><p>Estimativa · média de 2,24 por ano</p></article>
           <article class="experience"><span class="symbol" aria-hidden="true">☾</span><b class="experience-number" id="lunar">—</b><h4>Eclipses lunares no mundo</h4><p>Estimativa · média de 2,28 por ano</p></article>
           <article class="experience"><span class="symbol" aria-hidden="true">⚽</span><b class="experience-number" id="cups">—</b><h4>Copas do Mundo masculinas</h4><p>Ciclo hipotético de 4 anos desde 2030</p></article>
@@ -91,8 +446,9 @@ const milestones = [
           <article class="experience"><span class="symbol" aria-hidden="true">▰</span><b class="experience-number" id="gta">—</b><h4>Novos GTA numerados</h4><label class="rate-label"><span>Um jogo a cada</span><input id="gta-cycle" type="number" min="1" max="30" value="8" data-default="8" inputmode="numeric" aria-label="Anos entre jogos GTA"/><span>anos</span></label><p>Ficção de calendário · GTA VI em 2026 como base</p></article>
           <article class="experience"><span class="symbol" aria-hidden="true">☀</span><b class="experience-number" id="sunrises">—</b><h4>Nasceres do sol</h4><p>Um por dia completo, como equivalência de tempo</p></article>
           <article class="experience"><span class="symbol" aria-hidden="true">✦</span><b class="experience-number" id="newyears">—</b><h4>Viradas de ano</h4><p>Marcos de calendário no horizonte</p></article>
-        </div><p class="sources">Eclipses: médias do século XXI, <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" rel="noopener">catálogo solar NASA</a> e <a href="https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html" rel="noopener">catálogo lunar NASA</a>. O número é mundial; a visibilidade depende do local e das condições. Copas: <a href="https://www.fifa.com/en/articles/world-cup-2030-hosts-qualified-bidding-spain-argentina-morocco-uruguay-portugal-paraguay" rel="noopener">FIFA 2030/2034</a>; edições posteriores são extrapolações. PS e GTA não são anúncios de lançamento.</p></section>
+        </div><p class="sources">Eclipses: médias do século XXI, <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" rel="noopener">catálogo solar NASA</a> e <a href="https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html" rel="noopener">catálogo lunar NASA</a>. O número é mundial; a visibilidade depende do local e das condições. Copas: <a href="https://www.fifa.com/en/articles/world-cup-2030-hosts-qualified-bidding-spain-argentina-morocco-uruguay-portugal-paraguay" rel="noopener">FIFA 2030/2034</a>; edições posteriores são extrapolações. PS e GTA não são anúncios de lançamento. Equivalências de anime: <a href="https://as.com/meristation/noticias/en-que-orden-ver-las-peliculas-y-series-de-dragon-ball-y-donde-verlas-en-espana-f202511-n/" rel="noopener">Dragon Ball Z</a> e <a href="https://www.crunchyroll.com/th/news/features/2024/11/14/history-of-naruto-and-naruto-shippuden-on-us-television" rel="noopener">Naruto Shippuden</a>.</p></section>
       </section>
+      <section class="section next-step" aria-labelledby="next-title"><div class="micro">A próxima oportunidade</div><h2 id="next-title">Não precisa esperar por 2078.</h2><p>Escolha uma pequena experiência para esta semana.</p><div class="mission-grid">{[["📷","Fotografar algo novo"],["🌍","Planejar uma viagem"],["📚","Aprender algo diferente"],["🥋","Voltar a uma roda"],["🎮","Explorar um novo jogo"],["♡","Conversar com alguém querido"]].map(([icon,label])=><button type="button" class="mission" aria-pressed="false"><span aria-hidden="true">{icon}</span>{label}<span class="mission-check" aria-hidden="true">✓</span></button>)}</div><p id="mission-status" role="status">Uma experiência de cada vez.</p></section>
       <section class="section" aria-labelledby="stats-title">
         <h2 id="stats-title">Uma perspectiva, não um destino.</h2>
         <p>Referências ilustrativas da análise demográfica anterior. A média e a mediana são conceitos diferentes da moda (idade de falecimento mais frequente na distribuição). Nenhuma delas determina uma data individual.</p>
@@ -132,6 +488,13 @@ const milestones = [
         const days=Math.max(0,(target-now)/DAY);
         number("total-days",days);number("total-hours",days*24);number("total-weeks",days/7);number("awake-hours",days*16);
         rates.filter(i=>i.dataset.result).forEach(i=>number(i.dataset.result,days/Number(i.dataset.period)*value(i)));
+        const animeRate=rates.find(i=>i.dataset.result==="animeepisodes");
+        const animeCount=days/7*value(animeRate);
+        number("db-marathons",animeCount/291);number("naruto-marathons",animeCount/500);
+        document.querySelectorAll("[data-event-date]").forEach(el=>{
+          const date=Date.parse(el.dataset.eventDate+"T00:00:00Z");
+          el.textContent=date<now?"Data passada":date>=target?"Fora do horizonte":format.format(Math.ceil((date-now)/DAY))+" dias até o evento";
+        });
         number("solar",days/365.2425*2.24);number("lunar",days/365.2425*2.28);
         number("cups",cycleCount(2030,4,now,target));number("olympics",cycleCount(2028,4,now,target));
         number("sunrises",days);number("newyears",Math.max(0,year-new Date(now).getUTCFullYear()));
@@ -185,6 +548,12 @@ const milestones = [
         if(document.hidden){if(timer!==null){clearInterval(timer);timer=null;}}
         else if(!paused) sync();
       });
+      document.querySelectorAll(".mission").forEach(button=>button.addEventListener("click",()=>{
+        const active=button.getAttribute("aria-pressed")!=="true";
+        document.querySelectorAll(".mission").forEach(b=>b.setAttribute("aria-pressed","false"));
+        button.setAttribute("aria-pressed",String(active));
+        byId("mission-status").textContent=active?"Escolhida! Reserve um momento nesta semana.":"Uma experiência de cada vez.";
+      }));
       sync();
     })();
   </script>
