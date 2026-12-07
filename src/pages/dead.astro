@@ -1,0 +1,120 @@
+---
+const milestones = [
+  {year:2072, age:"80–81", label:"Referência média"},
+  {year:2074, age:"83", label:"Referência mediana"},
+  {year:2078, age:"87", label:"Referência modal"},
+  {year:2080, age:"89", label:"Marco alternativo"}
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0e13" />
+  <meta name="description" content="Um relógio existencial e uma reflexão sobre a longevidade e o tempo." />
+  <title>DEAD — Um relógio existencial | Faysk</title>
+  <link rel="stylesheet" href="/dead-clock.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="/">faysk.dev / dead</a>
+      <span class="tag">Experimento de longevidade</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="eyebrow">Memento vivere</div>
+        <h1>O tempo<br/>é <em>agora.</em></h1>
+        <p class="lead">Um contador para um marco estatístico de longevidade. O tempo não tem uma data de validade pessoal; cada dia é uma oportunidade de viver.</p>
+      </div>
+      <section class="clock" aria-labelledby="clock-title">
+        <div class="clock-head">
+          <div>
+            <div class="micro" id="clock-title">Tempo até o início de um ano de referência</div>
+            <div class="target" id="target-year">2078 · 87 anos</div>
+          </div>
+          <button type="button" class="pause" id="pause" aria-pressed="false">Pausar contador</button>
+        </div>
+        <div class="digits" role="group" aria-label="Contagem regressiva">
+          {["Anos","Dias","Horas","Minutos","Segundos"].map((unit,i)=><div class="digit"><span class="number" id={["years","days","hours","minutes","seconds"][i]}>—</span><span class="unit">{unit}</span></div>)}
+        </div>
+        <p class="clock-note" id="date-note">Marco de calendário: 1 de janeiro de 2078, 00:00 UTC. Data escolhida somente para permitir a contagem; não é uma previsão de falecimento.</p>
+        <div class="options" role="group" aria-label="Escolher ano de referência">
+          {milestones.map(m=><button type="button" class="choice" data-year={m.year} data-age={m.age} aria-pressed={m.year===2078?"true":"false"}><strong>{m.year}</strong><small>{m.label}</small></button>)}
+        </div>
+        <p class="status" id="clock-status" role="status"></p>
+        <noscript><p class="no-js">Ative JavaScript para visualizar o contador em tempo real.</p></noscript>
+      </section>
+      <section class="section" aria-labelledby="stats-title">
+        <h2 id="stats-title">Uma perspectiva, não um destino.</h2>
+        <p>Referências ilustrativas da análise demográfica anterior. A média e a mediana são conceitos diferentes da moda (idade de falecimento mais frequente na distribuição). Nenhuma delas determina uma data individual.</p>
+        <div class="milestones">
+          <div class="stat"><b>80–81 anos</b><span>Média · 2071–2072</span></div>
+          <div class="stat"><b>83 anos</b><span>Mediana · 2074</span></div>
+          <div class="stat active"><b>87 anos</b><span>Moda · 2078</span></div>
+        </div>
+      </section>
+      <section class="reflection" aria-label="Reflexão">
+        <p class="quote">Não é sobre contar os dias.<br/>É sobre fazer os dias contarem.</p>
+        <p>Hábitos, cuidados de saúde, condições de vida, acaso e avanços na medicina podem alterar a trajetória. Os valores aqui não são uma avaliação clínica personalizada e não devem orientar decisões médicas.</p>
+      </section>
+    </main>
+    <footer class="footer"><span>DEAD / Memento vivere · Sem coleta de dados pessoais</span><a href="/">Voltar ao faysk.dev</a></footer>
+  </div>
+  <script is:inline>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const fields = ["years","days","hours","minutes","seconds"];
+      const pause = byId("pause");
+      const status = byId("clock-status");
+      const choices = [...document.querySelectorAll(".choice")];
+      let year = 2078;
+      let paused = false;
+      let timer = null;
+      const pad = (n, width=2) => String(n).padStart(width,"0");
+      function tick() {
+        const now = new Date();
+        const target = Date.UTC(year,0,1);
+        const remaining = Math.max(0, target-now.getTime());
+        let years = 0;
+        let seconds = Math.floor(remaining/1000);
+        if(remaining>0){
+          years=Math.max(0,year-now.getUTCFullYear());
+          while(years>0 && Date.UTC(year-years,0,1)<now.getTime()) years--;
+          seconds=Math.floor(Math.max(0,Date.UTC(year-years,0,1)-now.getTime())/1000);
+        }
+        const values=[years,Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+        fields.forEach((f,i)=>{byId(f).textContent=pad(values[i],i===1?3:2);});
+        if(remaining===0) status.textContent="Marco alcançado. A vida continua além das estatísticas.";
+      }
+      function sync(){
+        if(timer!==null){clearInterval(timer);timer=null;}
+        tick();
+        if(!paused && !document.hidden) timer=setInterval(tick,1000);
+      }
+      pause.addEventListener("click",()=>{
+        paused=!paused;
+        pause.setAttribute("aria-pressed",String(paused));
+        pause.textContent=paused?"Retomar contador":"Pausar contador";
+        if(paused){if(timer!==null){clearInterval(timer);timer=null;}status.textContent="Contador pausado.";}
+        else{status.textContent="";sync();}
+      });
+      choices.forEach(button=>button.addEventListener("click",()=>{
+        year=Number(button.dataset.year);
+        choices.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
+        byId("target-year").textContent=year+" · "+button.dataset.age+" anos";
+        byId("date-note").textContent="Marco de calendário: 1 de janeiro de "+year+", 00:00 UTC. Data escolhida somente para permitir a contagem; não é uma previsão de falecimento.";
+        status.textContent="Marco alterado para "+year+(paused?". Contador pausado.":".");
+        tick();
+      }));
+      document.addEventListener("visibilitychange",()=>{
+        if(document.hidden){if(timer!==null){clearInterval(timer);timer=null;}}
+        else if(!paused) sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>
