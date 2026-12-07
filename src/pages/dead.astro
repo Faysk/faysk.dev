@@ -1,4 +1,32 @@
 ---
+const groups = [
+  { title:"Explorar o mundo", kicker:"01 / EXPERIÊNCIAS", icon:"✈", items:[
+    {id:"trips",label:"Viagens internacionais",rate:2,unit:"por ano",period:365.2425,icon:"✈"},
+    {id:"weekends",label:"Fins de semana de aventura",rate:1,unit:"por mês",period:30.436875,icon:"⛰"},
+    {id:"places",label:"Novos destinos",rate:4,unit:"por ano",period:365.2425,icon:"◎"},
+    {id:"photos",label:"Fotos para guardar",rate:10,unit:"por semana",period:7,icon:"◉"}
+  ]},
+  { title:"Sabores & pequenos prazeres", kicker:"02 / COTIDIANO", icon:"☕", items:[
+    {id:"burgers",label:"Hambúrgueres",rate:2,unit:"por mês",period:30.436875,icon:"🍔"},
+    {id:"pizza",label:"Pizzas",rate:2,unit:"por mês",period:30.436875,icon:"🍕"},
+    {id:"coffee",label:"Cafés",rate:1,unit:"por dia",period:1,icon:"☕"},
+    {id:"meals",label:"Refeições com pessoas queridas",rate:1,unit:"por semana",period:7,icon:"♡"}
+  ]},
+  { title:"Aprender, criar, descobrir", kicker:"03 / CRESCIMENTO", icon:"✦", items:[
+    {id:"books",label:"Livros",rate:12,unit:"por ano",period:365.2425,icon:"▤"},
+    {id:"study",label:"Horas de aprendizado",rate:3,unit:"por semana",period:7,icon:"⌘"},
+    {id:"skills",label:"Novas habilidades ou cursos",rate:2,unit:"por ano",period:365.2425,icon:"✦"},
+    {id:"projects",label:"Projetos pessoais",rate:2,unit:"por ano",period:365.2425,icon:"◇"},
+    {id:"training",label:"Treinos ou sessões de capoeira",rate:3,unit:"por semana",period:7,icon:"↗"},
+    {id:"languages",label:"Horas praticando idiomas",rate:2,unit:"por semana",period:7,icon:"Aa"}
+  ]},
+  { title:"Histórias que ainda não existem", kicker:"04 / ENTRETENIMENTO", icon:"▶", items:[
+    {id:"films",label:"Filmes",rate:1,unit:"por semana",period:7,icon:"▶"},
+    {id:"games",label:"Jogos concluídos",rate:6,unit:"por ano",period:365.2425,icon:"✚"},
+    {id:"series",label:"Temporadas de séries",rate:6,unit:"por ano",period:365.2425,icon:"▣"},
+    {id:"concerts",label:"Shows ou eventos culturais",rate:3,unit:"por ano",period:365.2425,icon:"♫"}
+  ]}
+];
 const milestones = [
   {year:2072, age:"80–81", label:"Referência média"},
   {year:2074, age:"83", label:"Referência mediana"},
@@ -26,14 +54,14 @@ const milestones = [
     <main>
       <div class="intro">
         <div class="eyebrow">Memento vivere</div>
-        <h1>O tempo<br/>é <em>agora.</em></h1>
+        <h1>Quanto cabe<br/>em <em>uma vida?</em></h1>
         <p class="lead">Um contador para um marco estatístico de longevidade. O tempo não tem uma data de validade pessoal; cada dia é uma oportunidade de viver.</p>
       </div>
       <section class="clock" aria-labelledby="clock-title">
         <div class="clock-head">
           <div>
             <div class="micro" id="clock-title">Tempo até o início de um ano de referência</div>
-            <div class="target" id="target-year">2078 · 87 anos</div>
+            <div class="target" id="target-year">2078 · ano dos 87 anos</div>
           </div>
           <button type="button" class="pause" id="pause" aria-pressed="false">Pausar contador</button>
         </div>
@@ -41,11 +69,29 @@ const milestones = [
           {["Anos","Dias","Horas","Minutos","Segundos"].map((unit,i)=><div class="digit"><span class="number" id={["years","days","hours","minutes","seconds"][i]}>—</span><span class="unit">{unit}</span></div>)}
         </div>
         <p class="clock-note" id="date-note">Marco de calendário: 1 de janeiro de 2078, 00:00 UTC. Data escolhida somente para permitir a contagem; não é uma previsão de falecimento.</p>
+        <div class="total-grid" aria-label="O horizonte em outras unidades">
+          {[["total-days","Dias no total","☀"],["total-hours","Horas no total","◷"],["total-weeks","Semanas completas","▦"],["awake-hours","Horas acordado (16 h/dia)","✦"]].map(([id,label,icon])=><div class="total"><span class="symbol" aria-hidden="true">{icon}</span><b id={id}>—</b><span>{label}</span></div>)}
+        </div>
         <div class="options" role="group" aria-label="Escolher ano de referência">
           {milestones.map(m=><button type="button" class="choice" data-year={m.year} data-age={m.age} aria-pressed={m.year===2078?"true":"false"}><strong>{m.year}</strong><small>{m.label}</small></button>)}
         </div>
         <p class="status" id="clock-status" role="status"></p>
         <noscript><p class="no-js">Ative JavaScript para visualizar o contador em tempo real.</p></noscript>
+      </section>
+      <section class="section possibilities" aria-labelledby="poss-title">
+        <div class="section-heading"><div><div class="eyebrow">O que ainda pode acontecer</div><h2 id="poss-title">Um horizonte de possibilidades.</h2><p>Se o tempo até o marco escolhido fosse convertido em experiências, o que caberia nele?</p></div><button class="pause" id="reset-rates" type="button">Restaurar ritmos</button></div>
+        <p class="assumption">Simulações independentes e ajustáveis, não promessas nem metas de consumo. Cada ritmo pode ser alterado; as atividades não representam uma agenda cumulativa.</p>
+        {groups.map(group=><section class="experience-group"><div class="group-title"><div><div class="micro">{group.kicker}</div><h3>{group.title}</h3></div><span aria-hidden="true" class="group-icon">{group.icon}</span></div><div class="experience-grid">{group.items.map(item=><article class="experience"><span class="symbol" aria-hidden="true">{item.icon}</span><b class="experience-number" id={item.id}>—</b><h4>{item.label}</h4><label class="rate-label"><span class="sr-only">Ritmo: {item.label}</span><input type="number" min="0" max="1000" step="1" value={item.rate} data-default={item.rate} data-result={item.id} data-period={item.period} inputmode="numeric"/><span>{item.unit}</span></label></article>)}</div></section>)}
+        <section class="experience-group"><div class="group-title"><div><div class="micro">05 / O MUNDO EM MOVIMENTO</div><h3>O universo não vai parar.</h3></div><span class="group-icon" aria-hidden="true">☾</span></div><div class="experience-grid">
+          <article class="experience"><span class="symbol" aria-hidden="true">◉</span><b class="experience-number" id="solar">—</b><h4>Eclipses solares no mundo</h4><p>Estimativa · média de 2,24 por ano</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">☾</span><b class="experience-number" id="lunar">—</b><h4>Eclipses lunares no mundo</h4><p>Estimativa · média de 2,28 por ano</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">⚽</span><b class="experience-number" id="cups">—</b><h4>Copas do Mundo masculinas</h4><p>Ciclo hipotético de 4 anos desde 2030</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">◎</span><b class="experience-number" id="olympics">—</b><h4>Olimpíadas de verão</h4><p>Ciclo hipotético de 4 anos desde 2028</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">✚</span><b class="experience-number" id="ps">—</b><h4>Gerações PlayStation</h4><label class="rate-label"><span>Uma geração a cada</span><input id="ps-cycle" type="number" min="1" max="30" value="7" data-default="7" inputmode="numeric" aria-label="Anos entre gerações PlayStation"/><span>anos</span></label><p>Ficção de calendário · PS5 em 2020</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">▰</span><b class="experience-number" id="gta">—</b><h4>Novos GTA numerados</h4><label class="rate-label"><span>Um jogo a cada</span><input id="gta-cycle" type="number" min="1" max="30" value="8" data-default="8" inputmode="numeric" aria-label="Anos entre jogos GTA"/><span>anos</span></label><p>Ficção de calendário · GTA VI em 2026 como base</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">☀</span><b class="experience-number" id="sunrises">—</b><h4>Nasceres do sol</h4><p>Um por dia completo, como equivalência de tempo</p></article>
+          <article class="experience"><span class="symbol" aria-hidden="true">✦</span><b class="experience-number" id="newyears">—</b><h4>Viradas de ano</h4><p>Marcos de calendário no horizonte</p></article>
+        </div><p class="sources">Eclipses: médias do século XXI, <a href="https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html" rel="noopener">catálogo solar NASA</a> e <a href="https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html" rel="noopener">catálogo lunar NASA</a>. O número é mundial; a visibilidade depende do local e das condições. Copas: <a href="https://www.fifa.com/en/articles/world-cup-2030-hosts-qualified-bidding-spain-argentina-morocco-uruguay-portugal-paraguay" rel="noopener">FIFA 2030/2034</a>; edições posteriores são extrapolações. PS e GTA não são anúncios de lançamento.</p></section>
       </section>
       <section class="section" aria-labelledby="stats-title">
         <h2 id="stats-title">Uma perspectiva, não um destino.</h2>
@@ -71,11 +117,35 @@ const milestones = [
       const status = byId("clock-status");
       const choices = [...document.querySelectorAll(".choice")];
       let year = 2078;
+      const rates = [...document.querySelectorAll("input[data-default]")];
+      const format = new Intl.NumberFormat("pt-BR");
+      const DAY=86400000;
+      let snapshot = null;
+      function value(input){return Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)||0));}
+      function number(id,n){byId(id).textContent=format.format(Math.max(0,Math.floor(n)));}
+      function cycleCount(first,step,now,target){
+        let n=0;
+        for(let y=first;y<=2100;y+=step){const d=Date.UTC(y,6,1);if(d>now&&d<target)n++;}
+        return n;
+      }
+      function updateComparisons(now,target){
+        const days=Math.max(0,(target-now)/DAY);
+        number("total-days",days);number("total-hours",days*24);number("total-weeks",days/7);number("awake-hours",days*16);
+        rates.filter(i=>i.dataset.result).forEach(i=>number(i.dataset.result,days/Number(i.dataset.period)*value(i)));
+        number("solar",days/365.2425*2.24);number("lunar",days/365.2425*2.28);
+        number("cups",cycleCount(2030,4,now,target));number("olympics",cycleCount(2028,4,now,target));
+        number("sunrises",days);number("newyears",Math.max(0,year-new Date(now).getUTCFullYear()));
+        const psStep=Math.max(1,Math.floor(value(byId("ps-cycle")))),gtaStep=Math.max(1,Math.floor(value(byId("gta-cycle"))));
+        byId("ps").textContent="PS "+(5+Math.floor(Math.max(0,year-1-2020)/psStep));
+        byId("gta").textContent="GTA "+(6+Math.floor(Math.max(0,year-1-2026)/gtaStep));
+      }
+      rates.forEach(i=>i.addEventListener("input",()=>updateComparisons(snapshot??Date.now(),Date.UTC(year,0,1))));
+      byId("reset-rates").addEventListener("click",()=>{rates.forEach(i=>i.value=i.dataset.default);updateComparisons(snapshot??Date.now(),Date.UTC(year,0,1));});
       let paused = false;
       let timer = null;
       const pad = (n, width=2) => String(n).padStart(width,"0");
       function tick() {
-        const now = new Date();
+        const now = new Date(paused && snapshot!==null?snapshot:Date.now());
         const target = Date.UTC(year,0,1);
         const remaining = Math.max(0, target-now.getTime());
         let years = 0;
@@ -87,6 +157,7 @@ const milestones = [
         }
         const values=[years,Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
         fields.forEach((f,i)=>{byId(f).textContent=pad(values[i],i===1?3:2);});
+        updateComparisons(now.getTime(),target);
         if(remaining===0) status.textContent="Marco alcançado. A vida continua além das estatísticas.";
       }
       function sync(){
@@ -96,6 +167,7 @@ const milestones = [
       }
       pause.addEventListener("click",()=>{
         paused=!paused;
+        snapshot=paused?Date.now():null;
         pause.setAttribute("aria-pressed",String(paused));
         pause.textContent=paused?"Retomar contador":"Pausar contador";
         if(paused){if(timer!==null){clearInterval(timer);timer=null;}status.textContent="Contador pausado.";}
@@ -104,7 +176,7 @@ const milestones = [
       choices.forEach(button=>button.addEventListener("click",()=>{
         year=Number(button.dataset.year);
         choices.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
-        byId("target-year").textContent=year+" · "+button.dataset.age+" anos";
+        byId("target-year").textContent=year+" · ano dos "+button.dataset.age+" anos";
         byId("date-note").textContent="Marco de calendário: 1 de janeiro de "+year+", 00:00 UTC. Data escolhida somente para permitir a contagem; não é uma previsão de falecimento.";
         status.textContent="Marco alterado para "+year+(paused?". Contador pausado.":".");
         tick();
