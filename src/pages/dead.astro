@@ -42,7 +42,7 @@ const groups = [
       },
       {
         "id": "countries",
-        "label": "Países novos (sem repetir)",
+        "label": "Visitas a países diferentes",
         "rate": 1,
         "unit": "por ano",
         "period": 365.2425,
@@ -398,7 +398,7 @@ const milestones = [
   <meta name="theme-color" content="#0b0e13" />
   <meta name="description" content="Um relógio existencial e uma reflexão sobre a longevidade e o tempo." />
   <title>DEAD — Um relógio existencial | Faysk</title>
-  <link rel="stylesheet" href="/dead-clock.css" />
+  <link rel="stylesheet" href="/dead-clock.css?v=3" />
 </head>
 <body>
   <div class="shell">
@@ -478,7 +478,7 @@ const milestones = [
       const DAY=86400000;
       let snapshot = null;
       function value(input){return Math.min(Number(input.max),Math.max(Number(input.min),Number(input.value)||0));}
-      function number(id,n){byId(id).textContent=format.format(Math.max(0,Math.floor(n)));}
+      function number(id,n){const el=byId(id),text=format.format(Math.max(0,Math.floor(n)));if(el.textContent!==text)el.textContent=text;}
       function cycleCount(first,step,now,target){
         let n=0;
         for(let y=first;y<=2100;y+=step){const d=Date.UTC(y,6,1);if(d>now&&d<target)n++;}
@@ -533,7 +533,7 @@ const milestones = [
         snapshot=paused?Date.now():null;
         pause.setAttribute("aria-pressed",String(paused));
         pause.textContent=paused?"Retomar contador":"Pausar contador";
-        if(paused){if(timer!==null){clearInterval(timer);timer=null;}status.textContent="Contador pausado.";}
+        if(paused){if(timer!==null){clearInterval(timer);timer=null;}tick();status.textContent="Contador pausado.";}
         else{status.textContent="";sync();}
       });
       choices.forEach(button=>button.addEventListener("click",()=>{
